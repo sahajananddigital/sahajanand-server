@@ -50,7 +50,7 @@ This setup decouples the core platform services from individual application stac
 | **Invoice Ninja** | `512MB` | Open-source invoicing, billing & payments on shared MariaDB + Redis |
 | **FreeScout** | `350MB` | Lightweight help desk & shared mailbox on shared MariaDB |
 | **DocuSeal** | `384MB` | Open-source document signing & digital signature platform on shared MariaDB |
-| **n8n** | `350MB` | Lightweight visual workflow automation & integrations (embedded SQLite) |
+| **n8n** | `768MB` (+ `384MB` runner) | Visual workflow automation & integrations (embedded SQLite) + external task runner |
 | **Host OS & Buffers** | `~1.2GB` | Kernel, page cache, headroom for new apps |
 
 ---
@@ -339,6 +339,7 @@ By default, it runs with high-performance embedded SQLite stored persistently on
    cp apps/n8n/.env.example apps/n8n/.env # If not already created by init-server.sh
    nano apps/n8n/.env
    ```
+   Set `N8N_RUNNERS_AUTH_TOKEN` to a random secret (`openssl rand -hex 32`).
 2. **Launch the stack**:
    ```bash
    cd apps/n8n
